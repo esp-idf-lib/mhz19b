@@ -1,7 +1,7 @@
 ---
 name: mhz19b
 description: Driver for MH-Z19B NDIR CO₂ sensor
-version: 1.2.1
+version: 1.2.2
 groups:
   - air-quality
   - gas
@@ -10,7 +10,6 @@ code_owners:
   - DavidD
 depends:
   - log
-  - esp_idf_lib_helpers
 thread_safe: no
 license: BSD-3-Clause
 copyrights:
