@@ -39,7 +39,6 @@
  * BSD Licensed as described in the file LICENSE
  */
 #include <string.h>
-#include <esp_idf_lib_helpers.h>
 #include <esp_log.h>
 #include <esp_timer.h>
 
@@ -69,9 +68,7 @@ esp_err_t mhz19b_init(mhz19b_dev_t *dev, uart_port_t uart_port, gpio_num_t tx_gp
     };
     CHECK(uart_driver_install(uart_port, MHZ19B_SERIAL_BUF_LEN * 2, 0, 0, NULL, 0));
     CHECK(uart_param_config(uart_port, &uart_config));
-#if HELPER_TARGET_IS_ESP32
     CHECK(uart_set_pin(uart_port, tx_gpio, rx_gpio, UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE));
-#endif
 
     dev->uart_port = uart_port;
     // buffer for the incoming data
@@ -244,7 +241,7 @@ esp_err_t mhz19b_send_command(mhz19b_dev_t *dev, uint8_t cmd, uint8_t b3, uint8_
     uint8_t txBuffer[MHZ19B_SERIAL_RX_BYTES] = { 0xFF, 0x01, cmd, b3, b4, b5, b6, b7, 0x00 };
 
     // Check initialized
-#if HELPER_TARGET_IS_ESP32 && ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(4, 0, 0)
+#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(4, 0, 0)
     if (!uart_is_driver_installed(dev->uart_port))
         return ESP_ERR_INVALID_STATE;
 #endif

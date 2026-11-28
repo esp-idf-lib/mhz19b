@@ -1,10 +1,8 @@
 ---
-version: 1.2.1
+version: 1.2.2
 description: Driver for MH-Z19B NDIR CO₂ sensor
 license: BSD-3-Clause
-dependencies:
-  esp-idf-lib/esp_idf_lib_helpers:
-    version: "*"
+dependencies: {}
 maintainers:
   - David Douard (@douardda) <david.douard@sdfa3.org>
 url: https://github.com/esp-idf-lib/core

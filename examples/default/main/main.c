@@ -22,17 +22,17 @@ void app_main(void)
         vTaskDelay(1000 / portTICK_PERIOD_MS);
     }
 
-    mhz19b_get_version(&dev, version);
+    ESP_ERROR_CHECK(mhz19b_get_version(&dev, version));
     ESP_LOGI(TAG, "MHZ-19B firmware version: %s", version);
     ESP_LOGI(TAG, "MHZ-19B set range and autocal");
 
-    mhz19b_set_range(&dev, MHZ19B_RANGE_5000);
-    mhz19b_set_auto_calibration(&dev, false);
+    ESP_ERROR_CHECK(mhz19b_set_range(&dev, MHZ19B_RANGE_5000));
+    ESP_ERROR_CHECK(mhz19b_set_auto_calibration(&dev, false));
 
-    mhz19b_get_range(&dev, &range);
+    ESP_ERROR_CHECK(mhz19b_get_range(&dev, &range));
     ESP_LOGI(TAG, "  range: %d", range);
 
-    mhz19b_get_auto_calibration(&dev, &autocal);
+    ESP_ERROR_CHECK(mhz19b_get_auto_calibration(&dev, &autocal));
     ESP_LOGI(TAG, "  autocal: %s", autocal ? "ON" : "OFF");
 
     while (mhz19b_is_warming_up(&dev, true))  // use smart warming up detection
@@ -43,8 +43,11 @@ void app_main(void)
 
     while (1)
     {
-        mhz19b_read_co2(&dev, &co2);
-        ESP_LOGI(TAG, "CO2: %d", co2);
+        esp_err_t err = mhz19b_read_co2(&dev, &co2);
+        if (err == ESP_OK)
+            ESP_LOGI(TAG, "CO2: %d ppm", co2);
+        else
+            ESP_LOGW(TAG, "read failed: %s", esp_err_to_name(err));
         vTaskDelay(5000 / portTICK_PERIOD_MS);
     }
 }
